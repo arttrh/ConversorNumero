@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copia local do contrato de https://www.dataaccess.com/webservicesserver/NumberConversion.wso?WSDL
+
+  Fica versionada junto com as stub classes para que a aplicacao nao precise
+  baixar o WSDL toda vez que sobe. O endereco do soap:address pode ser trocado
+  em tempo de execucao (BindingProvider.ENDPOINT_ADDRESS_PROPERTY).
+-->
+<wsdl:definitions
+        xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+        xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+        xmlns:tns="http://www.dataaccess.com/webservicesserver/"
+        targetNamespace="http://www.dataaccess.com/webservicesserver/">
+
+    <wsdl:documentation>
+        The Number Conversion Web Service, implemented with Visual DataFlex,
+        provides functions that convert numbers into words or dollar amounts.
+    </wsdl:documentation>
+
+    <wsdl:types>
+        <xsd:schema elementFormDefault="qualified"
+                    targetNamespace="http://www.dataaccess.com/webservicesserver/">
+
+            <xsd:element name="NumberToWords">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="ubiNum" type="xsd:unsignedLong"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="NumberToWordsResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="NumberToWordsResult" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="NumberToDollars">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="dNum" type="xsd:decimal"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="NumberToDollarsResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="NumberToDollarsResult" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+        </xsd:schema>
+    </wsdl:types>
+
+    <wsdl:message name="NumberToWordsSoapRequest">
+        <wsdl:part name="parameters" element="tns:NumberToWords"/>
+    </wsdl:message>
+    <wsdl:message name="NumberToWordsSoapResponse">
+        <wsdl:part name="parameters" element="tns:NumberToWordsResponse"/>
+    </wsdl:message>
+    <wsdl:message name="NumberToDollarsSoapRequest">
+        <wsdl:part name="parameters" element="tns:NumberToDollars"/>
+    </wsdl:message>
+    <wsdl:message name="NumberToDollarsSoapResponse">
+        <wsdl:part name="parameters" element="tns:NumberToDollarsResponse"/>
+    </wsdl:message>
+
+    <wsdl:portType name="NumberConversionSoapType">
+        <wsdl:operation name="NumberToWords">
+            <wsdl:documentation>
+                Returns the word corresponding to the positive number passed as
+                parameter. Limited to quadrillions.
+            </wsdl:documentation>
+            <wsdl:input message="tns:NumberToWordsSoapRequest"/>
+            <wsdl:output message="tns:NumberToWordsSoapResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="NumberToDollars">
+            <wsdl:documentation>
+                Returns the non-zero dollar amount of the passed number.
+            </wsdl:documentation>
+            <wsdl:input message="tns:NumberToDollarsSoapRequest"/>
+            <wsdl:output message="tns:NumberToDollarsSoapResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding name="NumberConversionSoapBinding" type="tns:NumberConversionSoapType">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <wsdl:operation name="NumberToWords">
+            <soap:operation soapAction="" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="NumberToDollars">
+            <soap:operation soapAction="" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="NumberConversion">
+        <wsdl:port name="NumberConversionSoap" binding="tns:NumberConversionSoapBinding">
+            <soap:address location="https://www.dataaccess.com/webservicesserver/NumberConversion.wso"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>
